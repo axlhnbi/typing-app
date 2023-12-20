@@ -6,7 +6,6 @@ import { Device } from '@capacitor/device';
 import { Preferences } from '@capacitor/preferences';
 import { global } from 'src/config/global';
 import { UtilityService } from 'src/services/utility/utility.service';
-import * as moment from 'moment';
 
 @Component({
   selector: 'app-input-typing',

@@ -21,6 +21,10 @@ const routes: Routes = [
   {
     path: 'result',
     loadChildren: () => import('./result/result.module').then( m => m.ResultPageModule)
+  },
+  {
+    path: 'input-test',
+    loadChildren: () => import('./input-test/input-test.module').then( m => m.InputTestPageModule)
   }
 ];
 @NgModule({
