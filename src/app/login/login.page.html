@@ -1,0 +1,28 @@
+<app-header [isShowLogin]="false"></app-header>
+<div class="bg-primary color-white mgb-30">
+    <div class="pd-16 bg-primary">
+        <p>Masuk ke akun</p>
+    </div>
+</div>
+<ion-content>
+  <div class="mgb-50">
+    <ion-list class="pd-16">
+      <ion-item class="mgb-30">
+        <ion-input label="Masukan NIM" labelPlacement="floating" type="text" [(ngModel)]="nim"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input label="Masukan Kata Sandi" labelPlacement="floating" [type]="isShowPassword ? 'text' : 'password'" [(ngModel)]="password"></ion-input>
+        <ion-icon [name]="isShowPassword ? 'eye-off-outline' : 'eye-outline'" (click)="changeIshowPassword()"></ion-icon>
+      </ion-item>
+    </ion-list>
+    <div class="pd-16">
+      <ion-button expand="block" class="capitalize" [ngClass]="!nim || !password ? 'disable-btn' : ''" (click)="validateLogin()">Masuk</ion-button>
+    </div>
+  </div>
+  <div class="flex align-center justify-center">
+    Belum punya akun?&nbsp;<span class="color-primary" (click)="openPage('/register')">Daftar</span>
+  </div>
+</ion-content>
+<ion-footer class="ion-no-border" color="secondary">
+  <div class="pd-16 fs-14 flex justify-center color-primary bg-white" [innerHTML]="global.copyrght_text"></div>
+</ion-footer>

@@ -1,0 +1,15 @@
+<ion-content [fullscreen]="true">
+  <div class="main-screen">
+    <div class="fs-32 mgb-10">
+      Berhasil Ambil Data
+    </div>
+    <div>{{ uitlity.formatDate(date,'DD MMM YYYY | HH:mm') }}</div>
+    <ion-icon name="checkmark-circle-outline"></ion-icon>
+    <div class="num-box">No. Data: {{ id }}</div>
+  </div>
+</ion-content>
+<ion-footer>
+  <div class="pd-16">
+    <ion-button expand="full" shape="round" class="capitalize" (click)="openPage('/tabs/tab1')">Kembali</ion-button>
+  </div>
+</ion-footer>

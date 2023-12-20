@@ -1,0 +1,32 @@
+<ion-header class="ion-no-border" mode="md">
+  <ion-toolbar class="flex align-center">
+    <ion-button slot="start" fill="clear" (click)="handleBackButton('/tabs/tab1')">
+      <ion-icon name="arrow-back"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+<div class="bg-primary color-white">
+  <div class="pd-16">
+    <div>Pengambilan Data</div>
+  </div>
+</div>
+<ion-content>
+  <div class="pd-16">
+    <div class="color-medium mgb-30">Percobaan {{ test }}/10</div>
+    <div class="fs-18 mgb-30">
+      <i>{{ sentenceList[test] }}</i>
+    </div>
+    <ion-input 
+      #inputText
+      class="h-70-px fs-12"
+      [(ngModel)]="text"
+      placeholder="Ketik ulang di sini..." 
+      (ionInput)="onInput($event)" 
+      (keyup)="onkeyup($event)" 
+    >
+    </ion-input>
+  </div>
+  <div class="pd-16">
+    <ion-button expand="block" class="capitalize" (click)="next()" [disabled]="!text ? true : false">Selanjutnya</ion-button>
+  </div>
+</ion-content>
