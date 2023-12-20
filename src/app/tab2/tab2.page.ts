@@ -112,8 +112,6 @@ export class Tab2Page {
       directory: Directory.Documents,
       encoding: Encoding.UTF8
     }).then( data => {
-      console.log('data success save', data.uri)
-      console.log('this.openEmailComposer')
       this.openEmailComposer(index, data.uri);
     });
   }
@@ -121,7 +119,7 @@ export class Tab2Page {
   async openEmailComposer(index: number, attachment: any){
     const email: EmailComposerOptions = {
       app: 'gmail',
-      to: 'hcgcreew@gmail.com',
+      to: 'axlhanuebi@gmail.com',
       subject: 'Data Typing',
       attachments: [attachment],
       body: `Hey, this is a data ${this.list[index]['id']} from typing-app`

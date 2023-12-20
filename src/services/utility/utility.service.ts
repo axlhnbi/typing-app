@@ -53,7 +53,6 @@ export class UtilityService {
           this.timeouts.push(timeout);
         } else {
           let timeout = setTimeout(() => {
-            console.log("API Timeout!");
             if(this.loading.length > 0){
               this.dismissLoader();
 
@@ -96,7 +95,6 @@ export class UtilityService {
       toast.present();
     }
     toast.onDidDismiss().then(() => {
-      console.log('ondiddismiss');
       this.toasts.shift();
       this.toastMsgs.shift();
     });

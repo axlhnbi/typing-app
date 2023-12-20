@@ -21,7 +21,7 @@
     </div>
     <ion-action-sheet   
         [isOpen]="isActionSheetOpen"  
-        header="Pilih Opsi Untuk Data 2511230001" 
+        [header]="'Pilih Opsi Untuk Data '+id" 
         [buttons]="actionSheetButtons" 
         (didDismiss)="onDismissActionSheet($event)"
         mode="ios"

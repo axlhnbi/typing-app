@@ -22,10 +22,8 @@ export class NetworkService {
     public toastCtrl: ToastController,
     private events: EventsService
   ) {
-    console.log('Hello NetworkProvider Provider');
     this.networkListener = Network.addListener('networkStatusChange', (status) => {
       this.networkStatus = status;
-      console.log('Network status changed', status);
       if(this.networkStatus.connectionType === 'none') {
         this.events.publish('SHOW:OFFLINE', {offline: 'No Connection.'});
       } else {
@@ -68,7 +66,6 @@ export class NetworkService {
       toast.present();
     }
     toast.onDidDismiss().then(() => {
-      console.log('Dismissed toast');
       this.isToastShow = false;
       this.toasts.pop();
     });

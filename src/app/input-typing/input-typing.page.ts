@@ -28,7 +28,13 @@ export class InputTypingPage implements OnInit {
 
   test = 1;
   text = '';
+  textBefore = '';
   uid = '';
+
+  user_name = '';
+  user_nim = '';
+
+  pressTimeValue: any;
 
   data: any = {
     attemp_1: {
@@ -108,6 +114,10 @@ export class InputTypingPage implements OnInit {
     this.data['attemp_10']['uid'] = this.uid
   }
 
+  ionViewWillEnter(){
+    this.getUserData();
+  }
+
   async ngAfterViewInit(){
     await this.generateRandomSentence(); 
     await Motion.addListener('accel', event => {
@@ -127,6 +137,18 @@ export class InputTypingPage implements OnInit {
 
   ngOnDestroy() {
     Motion.removeAllListeners();
+  }
+
+  async getUserData(){
+    const { value }  = await Preferences.get({ key: global.db_user });
+    if(value){
+      const dataUser = JSON.parse(value);
+      this.user_name = dataUser.name;
+      this.user_nim = dataUser.nim;
+    }else{
+      this.user_name = '';
+      this.user_nim = '';
+    }
   }
 
   async generateRandomWord(result: string): Promise<any>{
@@ -168,7 +190,8 @@ export class InputTypingPage implements OnInit {
 
   async onInput(event: any){
 
-    console.log(event)
+    const time = new Date();
+    const inputValue = time.valueOf();
 
     let tempData = {
       press: 0,
@@ -179,11 +202,13 @@ export class InputTypingPage implements OnInit {
       key: 'Delete'
     }
 
-    tempData['press'] = event.timeStamp;
+    tempData['press'] = inputValue - 3;
 
-    if(event && event.detail && event.detail.event && event.detail.event.data){
-      tempData['key'] = event.detail.event.data === ' ' ? 'Space' : event.detail.event.data
+    if(event.detail.event.data &&  event.detail.value.length >= this.textBefore.length){
+      tempData['key'] = event.detail.event.data[event.detail.event.data.length - 1] === ' ' ? 'Space' : event.detail.event.data[event.detail.event.data.length - 1];
     }
+
+    this.textBefore = event.detail.value;
     
     if(this.aceLerationData){
       tempData['accX'] = await Math.abs(this.aceLerationData.acceleration.x);
@@ -194,11 +219,10 @@ export class InputTypingPage implements OnInit {
     this.data[`attemp_${this.test}`]['listFeature'].push(tempData);
   }
 
-  onkeyup(event: any){
-    const time = new Date()
-    const newTime = time.valueOf();
-    console.log(newTime)
-    this.data[`attemp_${this.test}`]['listFeature'][this.data[`attemp_${this.test}`]['listFeature'].length - 1]['release'] = event.timeStamp;
+  onkeyup(){
+    const time = new Date();
+    const releaseValue = time.valueOf();
+    this.data[`attemp_${this.test}`]['listFeature'][this.data[`attemp_${this.test}`]['listFeature'].length - 1]['release'] = releaseValue;
   }
 
   generateIdAndDate(){
@@ -213,7 +237,13 @@ export class InputTypingPage implements OnInit {
 
   async saveDataToLocalStorage(id: string, date: Date){
     const { value } = await Preferences.get({ key: global.data_local_storage_name });
-    const dataToSave = {id, date, data: this.data};
+    const dataToSave = { 
+        id, 
+        date, 
+        user_nim: this.user_nim,
+        user_name: this.user_name,
+        data: this.data
+      };
 
     if(!value){
       await Preferences.set({
