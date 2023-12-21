@@ -120,7 +120,7 @@ export class Tab2Page {
   async openEmailComposer(index: number, attachment: any){
     const email: EmailComposerOptions = {
       app: 'gmail',
-      to: 'axlhanuebi@gmail.com',
+      to: 'yesayamaulanasigala@gmail.com',
       subject: 'Data Typing',
       attachments: [attachment],
       body: `Hey, this is a data ${this.list[index]['id']} from typing-app`

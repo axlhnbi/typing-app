@@ -2,7 +2,7 @@ import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.axlhnbi.typingapp',
-  appName: 'typing_app',
+  appName: 'Typing App',
   webDir: 'www',
   server: {
     androidScheme: 'https'
