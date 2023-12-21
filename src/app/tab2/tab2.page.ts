@@ -66,17 +66,18 @@ export class Tab2Page {
 
   async onDismissActionSheet(event: any){
     this.isActionSheetOpen = false;
-
-    switch(event.detail.data.action){
-      case 'delete':
-        await this.onDeleteData();
-        this.id = '';
-        break;
-      case 'send':
-        await this.writeFileToJson()
-        break;
-      default:
-        console.log('default');
+    if(event.detail.data){
+      switch(event.detail.data.action){
+        case 'delete':
+          await this.onDeleteData();
+          this.id = '';
+          break;
+        case 'send':
+          await this.writeFileToJson()
+          break;
+        default:
+          console.log('default');
+      }
     }
     
   }

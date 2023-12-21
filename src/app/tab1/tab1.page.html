@@ -10,7 +10,7 @@
     <ion-grid>
         <ion-row>
             <ion-col>
-                <div class="flex flex-column align-center justify-center border-primary br-8  h-100-px">
+                <div class="flex flex-column align-center justify-center border-primary br-8  h-100-px" (click)="openPage('/instruction')">
                     <ion-icon name="book-outline" class="ic-menu color-primary"></ion-icon>
                     <div class="color-primary">Petunjuk</div>
                 </div>
@@ -30,7 +30,7 @@
                 </div>
             </ion-col>
             <ion-col>
-                <div class="flex flex-column align-center justify-center border-primary br-8  h-100-px">
+                <div class="flex flex-column align-center justify-center border-primary br-8  h-100-px" (click)="openPage('about')">
                     <ion-icon name="information-circle-outline" class="ic-menu color-primary"></ion-icon>
                     <div class="color-primary">Tentang App</div>
                 </div>

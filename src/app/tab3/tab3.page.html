@@ -41,11 +41,11 @@
             <div>Pengaturan</div>
         </div>
         <ion-list>
-            <ion-item>
+            <ion-item (click)="utility.showToast('bottom','Belum bisa atur profil')">
                 <ion-icon aria-hidden="true" name="person-outline" slot="start"></ion-icon>
                 <ion-label>Atur Profil</ion-label>
             </ion-item>  
-            <ion-item>
+            <ion-item (click)="utility.showToast('bottom','Belum bisa ubah kata sandi')">
                 <ion-icon aria-hidden="true" name="settings-outline" slot="start"></ion-icon>
                 <ion-label>Ubah Kata Sandi</ion-label>
             </ion-item>  

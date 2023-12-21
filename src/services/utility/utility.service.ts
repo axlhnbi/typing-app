@@ -140,19 +140,20 @@ export class UtilityService {
 
   async removeUserData(){
     await Preferences.remove({ key: global.db_user });
+    await Preferences.remove({ key: global.data_local_storage_name });
   }
 
   async confirmLogin(){
     const alert = await this.alertCtrl.create({ 
-    header: 'Perlu untuk login',
-    subHeader: 'Apakah anda mau login?',
+    header: 'Perlu untuk masuk',
+    subHeader: 'Apakah anda mau masuk?',
       buttons: [
         {
           text: 'Batal',
           role: 'cancel'
         },
         {
-          text: 'Login',
+          text: 'Masuk',
             handler: ()=>{ 
               this.navCtrl.navigateRoot('/login' 
             );

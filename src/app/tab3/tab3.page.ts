@@ -75,15 +75,15 @@ export class Tab3Page {
 
   async confirmLogout(){
     const alert = await this.alertCtrl.create({
-      header: 'Konfirmasi logout',
-      subHeader: 'Apakah anda yakin untuk logout?',
+      header: 'Konfirmasi Keluar',
+      subHeader: 'Apakah anda yakin untuk keluar?',
       buttons: [
         {
           text: 'Batal',
           role: 'cancel'
         },
         {
-          text: 'Logout',
+          text: 'Keluar',
           handler: () => {
             this.logout();
           }
