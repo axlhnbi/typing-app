@@ -110,7 +110,7 @@ export class Tab2Page {
     await Filesystem.writeFile({
       path: 'data.json',
       data: JSON.stringify(this.list[index]),
-      directory: Directory.Documents,
+      directory: Directory.Cache,
       encoding: Encoding.UTF8
     }).then( data => {
       this.openEmailComposer(index, data.uri);

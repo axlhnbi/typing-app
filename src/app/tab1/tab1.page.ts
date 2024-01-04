@@ -63,7 +63,7 @@ export class Tab1Page {
     await Filesystem.writeFile({
       path: 'typing_app_test.txt',
       data: "This is a test",
-      directory: Directory.Documents,
+      directory: Directory.Cache,
       encoding: Encoding.UTF8,
     });
   };
