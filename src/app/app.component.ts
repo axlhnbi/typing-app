@@ -57,7 +57,7 @@ export class AppComponent {
         {
           text: 'Batal',
           handler: () => {
-            console.log('cancel');
+            
           }
         }
       ]

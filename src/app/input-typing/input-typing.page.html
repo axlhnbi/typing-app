@@ -7,10 +7,10 @@
 </ion-header>
 <div class="bg-primary color-white">
   <div class="pd-16">
-    <div>Pengambilan Data</div>
+    <div>{{ screen == 1 ? 'Masukan NIM & Nama' : 'Pengambilan Data' }}</div>
   </div>
 </div>
-<ion-content>
+<ion-content *ngIf="screen == 2">
   <div class="pd-16">
     <div class="color-medium mgb-30">Percobaan {{ test }}/10</div>
     <div class="fs-18 mgb-30">
@@ -28,5 +28,21 @@
   </div>
   <div class="pd-16">
     <ion-button expand="block" class="capitalize" (click)="next()" [disabled]="!text ? true : false">Selanjutnya</ion-button>
+  </div>
+</ion-content>
+<ion-content *ngIf="screen == 1">
+  <div class="mgb-30"></div>
+  <div class="pd-16">
+    <div class="mgb-30">
+      <div class="color-medium">NIM</div>
+      <ion-input [(ngModel)]="user_nim"></ion-input>
+    </div>
+    <div>
+      <div class="color-medium">Nama</div>
+      <ion-input [(ngModel)]="user_name"></ion-input>
+    </div>
+  </div> 
+  <div class="pd-16">
+    <ion-button expand="block" class="capitalize" (click)="next()" [disabled]="!user_nim || !user_name ? true : false">Selanjutnya</ion-button>
   </div>
 </ion-content>

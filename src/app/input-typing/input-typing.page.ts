@@ -34,6 +34,8 @@ export class InputTypingPage implements OnInit {
   user_name = '';
   user_nim = '';
 
+  screen = 1;
+
   pressTimeValue: any;
 
   data: any = {
@@ -115,7 +117,7 @@ export class InputTypingPage implements OnInit {
   }
 
   ionViewWillEnter(){
-    this.getUserData();
+    
   }
 
   async ngAfterViewInit(){
@@ -139,17 +141,6 @@ export class InputTypingPage implements OnInit {
     Motion.removeAllListeners();
   }
 
-  async getUserData(){
-    const { value }  = await Preferences.get({ key: global.db_user });
-    if(value){
-      const dataUser = JSON.parse(value);
-      this.user_name = dataUser.name;
-      this.user_nim = dataUser.nim;
-    }else{
-      this.user_name = '';
-      this.user_nim = '';
-    }
-  }
 
   async generateRandomWord(result: string): Promise<any>{
     const firstArrayIndex = await Math.floor(Math.random() * corpusArray.length);
@@ -261,18 +252,22 @@ export class InputTypingPage implements OnInit {
   }
 
   async next(){
-    this.data[`attemp_${this.test}`]['input'] = this.text;
-    if(this.test < 10){
-      this.text = '';
-      this.test+=1;
-      this.inputText?.nativeElement.setFocus();
+    if(this.screen == 1){
+      this.screen = 2;
     }else{
-      const { id, date } = await this.generateIdAndDate();
-      await this.saveDataToLocalStorage(id, date);
-      this.navCtrl.navigateRoot('/result',{ queryParams: {
-        id,
-        date
-      }});
+      this.data[`attemp_${this.test}`]['input'] = this.text;
+      if(this.test < 10){
+        this.text = '';
+        this.test+=1;
+        this.inputText?.nativeElement.setFocus();
+      }else{
+        const { id, date } = await this.generateIdAndDate();
+        await this.saveDataToLocalStorage(id, date);
+        this.navCtrl.navigateRoot('/result',{ queryParams: {
+          id,
+          date
+        }});
+      }
     }
   }
 

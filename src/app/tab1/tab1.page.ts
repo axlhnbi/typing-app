@@ -49,14 +49,10 @@ export class Tab1Page {
   }
 
   openPageWithLogin(page: string){
-    if(this.user_nim && this.user_name){
-      this.navCtrl.navigateForward(page, { 
-        animated: false,
-        queryParams: {}
-      });
-    }else{
-      this.utility.confirmLogin();
-    }
+    this.navCtrl.navigateForward(page, { 
+      animated: false,
+      queryParams: {}
+    });
   }
 
   requestPermisionWriteFile = async () => {
