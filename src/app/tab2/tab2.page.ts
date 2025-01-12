@@ -5,7 +5,6 @@ import { UtilityService } from 'src/services/utility/utility.service';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { EmailComposer } from '@awesome-cordova-plugins/email-composer/ngx';
 import { EmailComposerOptions } from '@awesome-cordova-plugins/email-composer';
-import { EmailComposer as EC } from 'capacitor-email-composer'
 
 @Component({
   selector: 'app-tab2',
@@ -115,7 +114,7 @@ export class Tab2Page {
       encoding: Encoding.UTF8
     }).then( data => {
       console.log(data);
-      this.openEmailComposerCap(data.uri);
+      // this.openEmailComposer(data.uri);
     });
   }
 
@@ -131,14 +130,5 @@ export class Tab2Page {
 
     this.utility.dismissLoader();
     await this.emailComposer.open(email);
-  }
-
-  async openEmailComposerCap(path: any){
-    EC.open({
-      attachments: [{
-        type: 'absolute',
-        path
-      }]
-    })
   }
 }
