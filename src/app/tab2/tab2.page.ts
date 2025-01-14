@@ -3,8 +3,8 @@ import { Preferences } from '@capacitor/preferences';
 import { global } from 'src/config/global';
 import { UtilityService } from 'src/services/utility/utility.service';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
-import { EmailComposer } from '@awesome-cordova-plugins/email-composer/ngx';
-import { EmailComposerOptions } from '@awesome-cordova-plugins/email-composer';
+
+import { EmailService } from '../../services/email/email.service';
 
 @Component({
   selector: 'app-tab2',
@@ -15,7 +15,7 @@ export class Tab2Page {
 
   constructor(
     public utility: UtilityService,
-    private emailComposer: EmailComposer
+    private emailServ: EmailService
   ) {}
 
   list: any;
@@ -109,26 +109,39 @@ export class Tab2Page {
 
     await Filesystem.writeFile({
       path: 'data.json',
-      data: JSON.stringify(this.list[index]),
+      data: this.list[index],
       directory: Directory.Cache,
       encoding: Encoding.UTF8
     }).then( data => {
-      console.log(data);
-      // this.openEmailComposer(data.uri);
+      this.sendEmail(this.list[index]['id'], data);
     });
   }
 
-  // untuk apk build
-  async openEmailComposer(index: number, attachment: any){
-    const email: EmailComposerOptions = {
-      app: 'gmail',
-      to: 'yesayamaulanasigala@gmail.com',
-      subject: 'Data Typing',
-      attachments: [attachment],
-      body: `Hey, this is a data ${this.list[index]['id']} from typing-app`
+  async sendEmail(id: any, file: any){
+
+    const fileData = await Filesystem.readFile({
+      path: file.uri
+    });
+
+    const blob = new Blob([JSON.stringify(fileData)], { type: "application/json" });
+    
+    const body = {
+      id,
+      file: blob
     }
 
-    this.utility.dismissLoader();
-    await this.emailComposer.open(email);
+    this.emailServ.email(body).subscribe(async res => {
+      this.utility.dismissLoader();
+      if(res.status == 200){
+        this.utility.showAlert('Berhasil', 'Data berhasil dikirim');
+      }else{
+        this.utility.showToast('top', 'Oops.. ' + res.message);
+      }
+    }, err => {
+      this.utility.dismissLoader();
+      if(err !== 'No internet connection') {
+        this.utility.showToast('top', 'Oops.. ' + err.error.message);
+      }
+    });
   }
 }
