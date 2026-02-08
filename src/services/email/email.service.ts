@@ -22,9 +22,10 @@ export class EmailService {
       const formData = new FormData();
 
       formData.append('id', data.id);
+      formData.append('input_date', data.input_date);
       formData.append('file', data.file, 'data.json');
 
-      return this.http.post(global.url_api + 'upload.php', formData).pipe(
+      return this.http.post(global.url_api + 'file/index.php', formData).pipe(
         map(res => res)
       );
     }else{

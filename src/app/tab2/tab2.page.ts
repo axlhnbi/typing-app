@@ -113,11 +113,11 @@ export class Tab2Page {
       directory: Directory.Cache,
       encoding: Encoding.UTF8
     }).then( data => {
-      this.sendEmail(this.list[index]['id'], data);
+      this.sendEmail(this.list[index]['id'], data, this.list[index]['date']);
     });
   }
 
-  async sendEmail(id: any, file: any){
+  async sendEmail(id: any, file: any, input_date: any){
 
     const fileData = await Filesystem.readFile({
       path: file.uri
@@ -127,7 +127,8 @@ export class Tab2Page {
     
     const body = {
       id,
-      file: blob
+      file: blob,
+      input_date
     }
 
     this.emailServ.email(body).subscribe(async res => {
